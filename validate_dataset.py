@@ -16,6 +16,8 @@ def main():
             header = next(csv.reader(stream), [])
     except (OSError, UnicodeError, csv.Error) as exc:
         parser.exit(1, f"Cannot read CSV: {exc}\n")
+    if len(header) != len(set(header)):
+        parser.exit(1, "Duplicate CSV column names found.\n")
     missing = REQUIRED - set(header)
     if missing:
         parser.exit(1, "Missing columns: " + ", ".join(sorted(missing)) + "\n")
